@@ -13,26 +13,74 @@ header h2{margin:0 0 8px}
 .stats{display:flex;justify-content:space-around;background:white;padding:12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 5px #0002}
 .stats div{text-align:center;font-size:12px;font-weight:bold}
 .stats b{display:block;font-size:17px;color:#087b4b;margin-top:5px}
-main{max-width:600px;margin:auto;padding:12px}
+main{max-width:650px;margin:auto;padding:12px}
 h3{margin:15px 0 10px}
-.city{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:#b4d0a7;padding:7px;border-radius:12px}
-.cell{aspect-ratio:1;background:#d5e8c7;border:1px solid #a5c397;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:27px;cursor:pointer;overflow:hidden}
+.city{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr) .35fr) minmax(0,1fr);
+ gap:3px;
+ background:#b4d0a7;
+ padding:7px;
+ border-radius:12px;
+ overflow:hidden
+}
+.cell{aspect-ratio:1;background:#d5e8c7;border:1px solid #a5c397;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:25px;cursor:pointer;overflow:hidden;min-width:0}
 .cell small{font-size:9px;margin-top:3px}
 .cell:active{transform:scale(.94)}
+.road-v{
+ background:#454b50;
+ border-radius:4px;
+ position:relative;
+ overflow:hidden;
+ min-width:0;
+ display:flex;
+ align-items:center;
+ justify-content:center
+}
+.road-v:after{
+ content:"";
+ position:absolute;
+ top:0;bottom:0;
+ border-left:2px dashed #f5df83
+}
+.vcar{position:absolute;z-index:2;font-size:17px;animation:down 3s linear infinite}
+.vcar.second{animation:up 4s linear infinite;animation-delay:-2s}
+@keyframes down{from{top:-25px}to{top:100%}}
+@keyframes up{from{bottom:-25px}to{bottom:100%}}
+.road-h{
+ grid-column:1/-1;
+ height:34px;
+ background:#454b50;
+ border-radius:5px;
+ position:relative;
+ overflow:hidden;
+ border-top:3px solid #777;
+ border-bottom:3px solid #777
+}
+.road-h:after{
+ content:"";
+ position:absolute;
+ top:13px;left:0;right:0;
+ border-top:2px dashed #f5df83
+}
+.hcar{position:absolute;top:0;font-size:22px;z-index:2;animation:across 9s linear infinite}
+.hcar.second{top:5px;animation:back 11s linear infinite}
+@keyframes across{from{right:-45px}to{right:110%}}
+@keyframes back{from{left:-45px}to{left:110%}}
 .buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 button{border:0;padding:13px 5px;border-radius:10px;background:white;color:#263b30;font-size:14px;font-weight:bold;box-shadow:0 2px 5px #0002;cursor:pointer}
 button.selected{background:#087b4b;color:white}
 .green{background:#087b4b;color:white;width:100%;margin-top:10px}
 .info{background:white;padding:13px;border-radius:12px;margin-top:12px;line-height:1.8}
 #message{color:#087b4b;font-weight:bold}
-.traffic{height:95px;background:#444b50;border-radius:12px;margin:12px 0;position:relative;overflow:hidden;border-top:5px solid #777;border-bottom:5px solid #777}
-.traffic:before{content:"";position:absolute;top:43px;left:0;right:0;border-top:3px dashed #f5df83}
-.car{position:absolute;font-size:30px;top:8px;animation:drive 8s linear infinite;white-space:nowrap}
-.car.two{top:49px;animation:driveBack 10s linear infinite}
-.car.three{top:8px;animation:drive 12s linear infinite;animation-delay:-5s}
+.traffic{height:75px;background:#444b50;border-radius:12px;margin:12px 0;position:relative;overflow:hidden;border-top:5px solid #777;border-bottom:5px solid #777}
+.traffic:before{content:"";position:absolute;top:33px;left:0;right:0;border-top:3px dashed #f5df83}
+.car{position:absolute;font-size:27px;top:0;animation:drive 8s linear infinite;white-space:nowrap}
+.car.two{top:35px;animation:driveBack 10s linear infinite}
+.car.three{top:0;animation:drive 12s linear infinite;animation-delay:-5s}
 @keyframes drive{from{right:-60px}to{right:110%}}
 @keyframes driveBack{from{left:-60px}to{left:110%}}
-.traffic.paused .car{animation-play-state:paused}
+.traffic.paused .car,.city.paused .vcar,.city.paused .hcar{animation-play-state:paused}
 footer{text-align:center;padding:20px;color:#63736a}
 </style>
 </head>
@@ -52,7 +100,7 @@ footer{text-align:center;padding:20px;color:#63736a}
 <h3>🏙️ خريطة مدينتك</h3>
 <div class="city" id="city"></div>
 
-<h3>🛣️ شوارع المدينة</h3>
+<h3>🚦 حركة المرور</h3>
 <div class="traffic" id="traffic">
 <div class="car">🚕</div>
 <div class="car two">🚗</div>
@@ -107,18 +155,38 @@ function draw(){
 
  let city=document.getElementById("city");
  city.innerHTML="";
+
  for(let i=0;i<size;i++){
   let cell=document.createElement("div");
   cell.className="cell";
   let b=buildings[i];
+
   if(b){
    let t=types.find(x=>x.id===b.id);
    cell.innerHTML=t.icon+"<small>"+t.name+"</small>";
   }else{
    cell.innerHTML="＋<small>أرض فارغة</small>";
   }
+
   cell.onclick=()=>build(i);
   city.appendChild(cell);
+
+  let column=i%5;
+  let row=Math.floor(i/5);
+
+  if(column!==4 && i<size-1){
+   let road=document.createElement("div");
+   road.className="road-v";
+   road.innerHTML='<span class="vcar">🚗</span><span class="vcar second">🚕</span>';
+   city.appendChild(road);
+  }
+
+  if(column===4 && i<size-1){
+   let road=document.createElement("div");
+   road.className="road-h";
+   road.innerHTML='<span class="hcar">🚙</span><span class="hcar second">🚕</span>';
+   city.appendChild(road);
+  }
  }
 
  let buttons=document.getElementById("buttons");
@@ -195,6 +263,7 @@ function expand(){
 
 function toggleTraffic(){
  document.getElementById("traffic").classList.toggle("paused");
+ document.getElementById("city").classList.toggle("paused");
 }
 
 function updateNews(){
