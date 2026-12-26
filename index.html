@@ -26,10 +26,14 @@ h3{margin:15px 0 10px}
 .building-restaurant{background:linear-gradient(145deg,#ffe4d8,#e99b79);border-color:#c87556}
 .building-school{background:linear-gradient(145deg,#fff5c9,#e6c76d);border-color:#c4a344}
 .building-hospital{background:linear-gradient(145deg,#ffe1e5,#e99aa5);border-color:#c66d7b}
-.building-park{background:linear-gradient(145deg,#e5f8d9,#8dc77c);border-color:#67a85c}
+.building-park{background:linear-gradient(145deg,#c9f5ad,#55ad55);border:3px solid #398b43;box-shadow:0 5px 0 #347d3d,0 8px 8px #0003}
 .building-mosque{background:linear-gradient(145deg,#e5e3ff,#a6a2dc);border-color:#7772b8}
 .building-market{background:linear-gradient(145deg,#ffedce,#e8b96f);border-color:#c89445}
-.park-kids{font-size:11px;z-index:2;white-space:nowrap;animation:play 1.3s ease-in-out infinite alternate}
+.park-scene{z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1}
+.park-top{font-size:clamp(16px,5vw,25px);white-space:nowrap}
+.park-bottom{font-size:clamp(13px,4vw,20px);white-space:nowrap}
+.park-name{font-size:9px;font-weight:bold;color:#174d22;z-index:3}
+.park-kids{font-size:17px;z-index:2;white-space:nowrap;animation:play 1.3s ease-in-out infinite alternate}
 @keyframes play{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
 .road-v{background:linear-gradient(90deg,#30363b,#555b60,#30363b);border-radius:4px;position:relative;overflow:hidden;min-width:0;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 8px #111}
 .road-v:after{content:"";position:absolute;top:0;bottom:0;border-left:2px dashed #f5df83}
@@ -111,7 +115,11 @@ function draw(){
   let cell=document.createElement("div"),b=buildings[i];
   if(b){
    let t=types.find(x=>x.id===b.id);cell.className="cell building-"+b.id;
-   cell.innerHTML=t?'<span class="building-icon">'+t.icon+'</span><small>'+t.name+'</small>'+(b.id==="park"?'<span class="park-kids">🧒🏻 👧🏻</span>':''):'＋<small>أرض فارغة</small>';
+   if(b.id==="park"){
+    cell.innerHTML='<div class="park-scene"><div class="park-top">🌳 🌲</div><div class="park-kids">🧒🏻 🎠 👧🏻</div><div class="park-bottom">🪑 🌷 🪑</div><div class="park-name">حديقة</div></div>';
+   }else{
+    cell.innerHTML=t?'<span class="building-icon">'+t.icon+'</span><small>'+t.name+'</small>':'＋<small>أرض فارغة</small>';
+   }
   }else{cell.className="cell empty";cell.innerHTML='＋<small>أرض فارغة</small>';}
   cell.onclick=()=>build(i);city.appendChild(cell);
   let column=i%5;
