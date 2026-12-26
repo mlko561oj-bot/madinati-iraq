@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدينتي العراقية 🇮🇶</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#e9f0e9;color:#24352c}
+header{background:#087b4b;color:white;text-align:center;padding:18px}
+header h2{margin:0 0 8px}
+.stats{display:flex;justify-content:space-around;background:white;padding:14px;position:sticky;top:0;z-index:2;box-shadow:0 2px 5px #0002}
+.stats div{text-align:center;font-size:13px;font-weight:bold}
+.stats b{display:block;font-size:18px;color:#087b4b;margin-top:5px}
+main{max-width:600px;margin:auto;padding:12px}
+h3{margin:15px 0 10px}
+.city{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:#b4d0a7;padding:7px;border-radius:12px}
+.cell{aspect-ratio:1;background:#d5e8c7;border:1px solid #a5c397;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:27px;cursor:pointer;overflow:hidden}
+.cell small{font-size:9px;margin-top:3px}
+.cell:active{transform:scale(.94)}
+.road{background:#737b80;color:white}
+.buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+button{border:0;padding:13px 5px;border-radius:10px;background:white;color:#263b30;font-size:14px;font-weight:bold;box-shadow:0 2px 5px #0002;cursor:pointer}
+button.selected{background:#087b4b;color:white}
+.green{background:#087b4b;color:white;width:100%;margin-top:10px}
+.info{background:white;padding:13px;border-radius:12px;margin-top:12px;line-height:1.8}
+#message{color:#087b4b;font-weight:bold}
+footer{text-align:center;padding:20px;color:#63736a}
+</style>
+</head>
+<body>
+
+<header>
+<h2>🇮🇶 مدينتي العراقية</h2>
+<p>كن عمدة مدينتك وابنِ مستقبلك!</p>
+</header>
+
+<div class="stats">
+<div>💰 الرصيد<b id="money">10000</b></div>
+<div>🏠 المباني<b id="count">0</b></div>
+<div>⭐ المستوى<b id="level">1</b></div>
+</div>
+
+<main>
+<h3>🏙️ خريطة مدينتك</h3>
+<div class="city" id="city"></div>
+
+<h3>🏗️ اختار المبنى</h3>
+<div class="buttons" id="buttons"></div>
+
+<div class="info">
+<b>📋 معلومات البناء</b>
+<div id="description">اختار مبنى حتى تعرف سعره وأرباحه.</div>
+<div id="message"></div>
+</div>
+
+<button class="green" onclick="collect()">💰 اجمع أرباح المدينة</button>
+<button class="green" onclick="expand()">➕ وسّع المدينة - 5000</button>
+<button class="green" onclick="save()">💾 احفظ مدينتك</button>
+
+<div class="info">
+<b>📜 أخبار المدينة</b>
+<div id="news">أهلاً بك يا عمدة! ابدأ ببناء مدينتك.</div>
+</div>
+</main>
+
+<footer>❤️ صنع بحب | مدينتي العراقية</footer>
+
+<script>
+const types=[
+{id:"house",name:"بيت عراقي",icon:"🏠",cost:1000,income:100},
+{id:"shop",name:"محل",icon:"🏪",cost:2000,income:250},
+{id:"restaurant",name:"مطعم",icon:"🍽️",cost:3000,income:400},
+{id:"school",name:"مدرسة",icon:"🏫",cost:4000,income:150},
+{id:"hospital",name:"مستشفى",icon:"🏥",cost:5000,income:200},
+{id:"park",name:"حديقة",icon:"🌳",cost:1500,income:50},
+{id:"mosque",name:"جامع",icon:"🕌",cost:2500,income:100},
+{id:"market",name:"سوق",icon:"🛒",cost:3500,income:500}
+];
+
+let money=10000;
+let size=25;
+let buildings=[];
+let selected=null;
+let logs=[];
+
+function draw(){
+ document.getElementById("money").innerText=money.toLocaleString("en-US");
+ let count=buildings.filter(Boolean).length;
+ document.getElementById("count").innerText=count;
+ document.getElementById("level").innerText=1+Math.floor(count/5);
+
+ let city=document.getElementById("city");
+ city.innerHTML="";
+ for(let i=0;i<size;i++){
+  let cell=document.createElement("div");
+  cell.className="cell";
+  let b=buildings[i];
+  if(b){
+   let t=types.find(x=>x.id===b.id);
+   cell.innerHTML=t.icon+"<small>"+t.name+"</small>";
+  }else{
+   cell.innerHTML="＋<small>أرض فارغة</small>";
+  }
+  cell.onclick=()=>build(i);
+  city.appendChild(cell);
+ }
+
+ let buttons=document.getElementById("buttons");
+ buttons.innerHTML="";
+ types.forEach(t=>{
+  let b=document.createElement("button");
+  b.className=selected===t.id?"selected":"";
+  b.innerHTML=t.icon+" "+t.name+"<br>💰 "+t.cost.toLocaleString("en-US")+" دينار";
+  b.onclick=()=>{
+   selected=t.id;
+   document.getElementById("description").innerText=
+   t.name+" | السعر: "+t.cost+" | الربح: "+t.income+" دينار";
+   draw();
+  };
+  buttons.appendChild(b);
+ });
+}
+
+function build(i){
+ if(buildings[i]){
+  alert("هذه الأرض مبنية بالفعل!");
+  return;
+ }
+ if(!selected){
+  alert("اختار مبنى أولاً!");
+  return;
+ }
+ let t=types.find(x=>x.id===selected);
+ if(money<t.cost){
+  alert("رصيدك لا يكفي!");
+  return;
+ }
+ money-=t.cost;
+ buildings[i]={id:t.id};
+ logs.unshift("🏗️ تم بناء "+t.name);
+ selected=null;
+ updateNews();
+ draw();
+ autoSave();
+}
+
+function collect(){
+ let total=0;
+ buildings.forEach(b=>{
+  if(b){
+   total+=types.find(x=>x.id===b.id).income;
+  }
+ });
+ if(!total){
+  alert("ابنِ بعض المباني أولاً!");
+  return;
+ }
+ money+=total;
+ logs.unshift("💰 حصلت على "+total+" دينار أرباحاً");
+ updateNews();
+ draw();
+ autoSave();
+}
+
+function expand(){
+ if(money<5000){
+  alert("تحتاج 5000 دينار!");
+  return;
+ }
+ if(size>=100){
+  alert("وصلت إلى أكبر مساحة!");
+  return;
+ }
+ money-=5000;
+ size+=5;
+ logs.unshift("🌆 تم توسيع المدينة");
+ draw();
+ autoSave();
+}
+
+function updateNews(){
+ document.getElementById("news").innerHTML=logs.slice(0,7).join("<br>");
+}
+
+function save(){
+ autoSave();
+ alert("تم حفظ مدينتك بنجاح 💚");
+}
+
+function autoSave(){
+ localStorage.setItem("iraqiCity",JSON.stringify({
+ money,size,buildings,logs
+ }));
+}
+
+function load(){
+ try{
+  let d=JSON.parse(localStorage.getItem("iraqiCity"));
+  if(d){
+   money=d.money??10000;
+   size=d.size??25;
+   buildings=d.buildings??[];
+   logs=d.logs??[];
+  }
+ }catch(e){}
+ updateNews();
+}
+
+load();
+draw();
+setInterval(autoSave,5000);
+</script>
+</body>
+</html>
