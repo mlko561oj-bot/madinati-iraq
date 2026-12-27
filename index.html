@@ -1,114 +1,72 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مدينتي العراقية 🇮🇶</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:linear-gradient(#a9d4ed,#edf4e8 42%,#c3d9b5);color:#24352c}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:linear-gradient(#a9d4ed,#edf4e8 42%,#c3d9b5);color:#24352c}
 header{background:linear-gradient(135deg,#064d30,#0b9a5b);color:white;text-align:center;padding:18px;box-shadow:0 5px 15px #0003}
-header h2{margin:0 0 8px}
-.stats{display:flex;justify-content:space-around;background:#fff;padding:12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
-.stats div{text-align:center;font-size:12px;font-weight:bold}
-.stats b{display:block;font-size:17px;color:#087b4b;margin-top:5px}
-main{max-width:650px;margin:auto;padding:12px}
-h3{margin:15px 0 10px}
+header h2{margin:0 0 8px}.stats{display:flex;justify-content:space-around;background:#fff;padding:12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
+.stats div{text-align:center;font-size:12px;font-weight:bold}.stats b{display:block;font-size:17px;color:#087b4b;margin-top:5px}
+main{max-width:650px;margin:auto;padding:12px}h3{margin:15px 0 10px}
 .city{display:grid;grid-template-columns:repeat(4,minmax(0,1fr) .35fr) minmax(0,1fr);gap:4px;background:linear-gradient(135deg,#8eaf77,#779c66);padding:12px;border-radius:15px;border:4px solid #71945f;overflow:hidden;box-shadow:0 9px 18px #0003}
-.cell{aspect-ratio:1;background:linear-gradient(145deg,#f5faed,#b7d4a4);border:2px solid #86a975;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:25px;cursor:pointer;overflow:hidden;min-width:0;position:relative;box-shadow:0 5px 0 #789d69,0 8px 8px #0003;transition:transform .2s,box-shadow .2s}
+.cell{aspect-ratio:1;background:linear-gradient(145deg,#f5faed,#b7d4a4);border:2px solid #86a975;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:25px;cursor:pointer;overflow:hidden;min-width:0;position:relative;box-shadow:0 5px 0 #789d69,0 8px 8px #0003}
 .cell:before{content:"";position:absolute;inset:4px;border:1px dashed #ffffff80;border-radius:5px;pointer-events:none}
-.cell small{font-size:9px;margin-top:3px;font-weight:bold;color:#304b35;z-index:1}
-.cell .building-icon{font-size:clamp(23px,7vw,38px);filter:drop-shadow(0 4px 2px #0003);z-index:1}
-.cell:active{transform:translateY(4px);box-shadow:0 1px 0 #789d69}
-.cell.empty{background:linear-gradient(145deg,#e5f2d9,#a8ca91)}
-.building-house{background:linear-gradient(145deg,#fff1d5,#dba96c);border-color:#b9874e}
-.building-shop{background:linear-gradient(145deg,#dff5ff,#82c5dd);border-color:#559bb5}
-.building-restaurant{background:linear-gradient(145deg,#ffe4d8,#e99b79);border-color:#c87556}
-.building-school{background:linear-gradient(145deg,#fff5c9,#e6c76d);border-color:#c4a344}
-.building-hospital{background:linear-gradient(145deg,#ffe1e5,#e99aa5);border-color:#c66d7b}
-.building-park{background:linear-gradient(145deg,#c9f5ad,#55ad55);border:3px solid #398b43;box-shadow:0 5px 0 #347d3d,0 8px 8px #0003}
-.building-mosque{background:linear-gradient(145deg,#e5e3ff,#a6a2dc);border-color:#7772b8}
-.building-market{background:linear-gradient(145deg,#ffedce,#e8b96f);border-color:#c89445}
-.building-tower{background:linear-gradient(145deg,#d9f4ff,#6095b8);border:3px solid #386b91;box-shadow:0 5px 0 #315c7b,0 8px 8px #0003}
+.cell small{font-size:9px;margin-top:3px;font-weight:bold;color:#304b35;z-index:1}.cell .building-icon{font-size:clamp(23px,7vw,38px);filter:drop-shadow(0 4px 2px #0003);z-index:1}
+.cell:active{transform:translateY(4px);box-shadow:0 1px 0 #789d69}.cell.empty{background:linear-gradient(145deg,#e5f2d9,#a8ca91)}
+.building-house{background:linear-gradient(145deg,#fff1d5,#dba96c);border-color:#b9874e}.building-shop{background:linear-gradient(145deg,#dff5ff,#82c5dd);border-color:#559bb5}
+.building-restaurant{background:linear-gradient(145deg,#ffe4d8,#e99b79);border-color:#c87556}.building-school{background:linear-gradient(145deg,#fff5c9,#e6c76d);border-color:#c4a344}
+.building-hospital{background:linear-gradient(145deg,#ffe1e5,#e99aa5);border-color:#c66d7b}.building-park{background:linear-gradient(145deg,#c9f5ad,#55ad55);border:3px solid #398b43}
+.building-mosque{background:linear-gradient(145deg,#e5e3ff,#a6a2dc);border-color:#7772b8}.building-market{background:linear-gradient(145deg,#ffedce,#e8b96f);border-color:#c89445}
+.building-tower{background:linear-gradient(145deg,#d9f4ff,#6095b8);border:3px solid #386b91}
+.building-tower2{background:linear-gradient(145deg,#e6dcff,#8874b9);border:3px solid #55427e}
+.building-tower3{background:linear-gradient(145deg,#ffe8c7,#d58b4c);border:3px solid #965b2c}
 .tower-scene{z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1}
-.tower-roof{font-size:14px}.tower-body{font-size:clamp(13px,4vw,20px);letter-spacing:1px;line-height:1.05;text-shadow:0 1px 2px #fff8}.tower-base{font-size:12px}
+.tower-roof{font-size:14px}.tower-body{font-size:clamp(13px,4vw,20px);letter-spacing:1px;line-height:1.05;text-shadow:0 1px 2px #fff8}.tower-base{font-size:11px}
 .park-scene{z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1}
-.park-top{font-size:clamp(16px,5vw,25px);white-space:nowrap}
-.park-bottom{font-size:clamp(13px,4vw,20px);white-space:nowrap}
-.park-name{font-size:9px;font-weight:bold;color:#174d22;z-index:3}
-.park-kids{font-size:17px;z-index:2;white-space:nowrap;animation:play 1.3s ease-in-out infinite alternate}
+.park-top{font-size:clamp(16px,5vw,25px);white-space:nowrap}.park-bottom{font-size:clamp(13px,4vw,20px);white-space:nowrap}
+.park-name{font-size:9px;font-weight:bold;color:#174d22;z-index:3}.park-kids{font-size:17px;z-index:2;white-space:nowrap;animation:play 1.3s ease-in-out infinite alternate}
 @keyframes play{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
-.road-v{background:linear-gradient(90deg,#30363b,#555b60,#30363b);border-radius:4px;position:relative;overflow:hidden;min-width:0;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 8px #111}
+.road-v{background:linear-gradient(90deg,#30363b,#555b60,#30363b);border-radius:4px;position:relative;overflow:hidden;min-width:0;display:flex;align-items:center;justify-content:center}
 .road-v:after{content:"";position:absolute;top:0;bottom:0;border-left:2px dashed #f5df83}
-.vcar{position:absolute;z-index:2;font-size:17px;filter:drop-shadow(0 2px 2px #0008);animation:down 3s linear infinite}
-.vcar.second{animation:up 4s linear infinite;animation-delay:-2s}
-.vwalker{position:absolute;z-index:3;font-size:13px;left:1px;animation:walkdown 5s linear infinite}
-.vwalker.second{left:auto;right:1px;animation:walkup 6s linear infinite;animation-delay:-2s}
-@keyframes down{from{top:-25px}to{top:100%}}
-@keyframes up{from{bottom:-25px}to{bottom:100%}}
-@keyframes walkdown{from{top:-20px}to{top:100%}}
-@keyframes walkup{from{bottom:-20px}to{bottom:100%}}
-.road-h{grid-column:1/-1;height:38px;background:linear-gradient(#343a40,#555b60,#343a40);border-radius:5px;position:relative;overflow:hidden;border-top:3px solid #777;border-bottom:3px solid #777;box-shadow:inset 0 0 8px #111}
+.vcar{position:absolute;z-index:2;font-size:17px;animation:down 3s linear infinite}.vcar.second{animation:up 4s linear infinite;animation-delay:-2s}
+.vwalker{position:absolute;z-index:3;font-size:13px;left:1px;animation:walkdown 5s linear infinite}.vwalker.second{left:auto;right:1px;animation:walkup 6s linear infinite;animation-delay:-2s}
+@keyframes down{from{top:-25px}to{top:100%}}@keyframes up{from{bottom:-25px}to{bottom:100%}}@keyframes walkdown{from{top:-20px}to{top:100%}}@keyframes walkup{from{bottom:-20px}to{bottom:100%}}
+.road-h{grid-column:1/-1;height:38px;background:linear-gradient(#343a40,#555b60,#343a40);border-radius:5px;position:relative;overflow:hidden;border-top:3px solid #777;border-bottom:3px solid #777}
 .road-h:after{content:"";position:absolute;top:15px;left:0;right:0;border-top:2px dashed #f5df83}
-.hcar{position:absolute;top:0;font-size:22px;z-index:2;animation:across 9s linear infinite;filter:drop-shadow(0 2px 2px #0008)}
-.hcar.second{top:7px;animation:back 11s linear infinite}
-.hwalker{position:absolute;top:1px;font-size:13px;z-index:3;animation:walkacross 7s linear infinite}
-.hwalker.second{top:17px;animation:walkback 8s linear infinite;animation-delay:-3s}
+.hcar{position:absolute;top:0;font-size:22px;z-index:2;animation:across 9s linear infinite}.hcar.second{top:7px;animation:back 11s linear infinite}
+.hwalker{position:absolute;top:1px;font-size:13px;z-index:3;animation:walkacross 7s linear infinite}.hwalker.second{top:17px;animation:walkback 8s linear infinite;animation-delay:-3s}
 .traffic-light{position:absolute;right:5px;top:2px;z-index:4;width:10px;height:26px;border-radius:5px;background:#202326;border:1px solid #aaa;display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:2px}
-.traffic-light i{width:5px;height:5px;border-radius:50%;background:#4bd36b;box-shadow:0 0 4px #4bd36b}
-@keyframes across{from{right:-45px}to{right:110%}}
-@keyframes back{from{left:-45px}to{left:110%}}
-@keyframes walkacross{from{right:-20px}to{right:110%}}
-@keyframes walkback{from{left:-20px}to{left:110%}}
-.buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-button{border:0;padding:13px 5px;border-radius:10px;background:white;color:#263b30;font-size:14px;font-weight:bold;box-shadow:0 3px 7px #0002;cursor:pointer;transition:transform .15s}
-button:active{transform:scale(.96)}
-button.selected{background:#087b4b;color:white}
-.green{background:linear-gradient(135deg,#087b4b,#0a9a5d);color:white;width:100%;margin-top:10px}
-.info{background:white;padding:13px;border-radius:12px;margin-top:12px;line-height:1.8;box-shadow:0 4px 12px #0002;border:1px solid #e1e8df}
-#message{color:#087b4b;font-weight:bold}
-.traffic{height:75px;background:linear-gradient(#343a40,#555b60,#343a40);border-radius:12px;margin:12px 0;position:relative;overflow:hidden;border-top:5px solid #777;border-bottom:5px solid #777;box-shadow:0 5px 12px #0004}
+.traffic-light i{width:5px;height:5px;border-radius:50%;background:#4bd36b}
+@keyframes across{from{right:-45px}to{right:110%}}@keyframes back{from{left:-45px}to{left:110%}}@keyframes walkacross{from{right:-20px}to{right:110%}}@keyframes walkback{from{left:-20px}to{left:110%}}
+.buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}button{border:0;padding:13px 5px;border-radius:10px;background:white;color:#263b30;font-size:14px;font-weight:bold;box-shadow:0 3px 7px #0002;cursor:pointer}
+button:active{transform:scale(.96)}button.selected{background:#087b4b;color:white}.green{background:linear-gradient(135deg,#087b4b,#0a9a5d);color:white;width:100%;margin-top:10px}
+.info{background:white;padding:13px;border-radius:12px;margin-top:12px;line-height:1.8;box-shadow:0 4px 12px #0002;border:1px solid #e1e8df}#message{color:#087b4b;font-weight:bold}
+.traffic{height:75px;background:linear-gradient(#343a40,#555b60,#343a40);border-radius:12px;margin:12px 0;position:relative;overflow:hidden;border-top:5px solid #777;border-bottom:5px solid #777}
 .traffic:before{content:"";position:absolute;top:33px;left:0;right:0;border-top:3px dashed #f5df83}
-.car{position:absolute;font-size:27px;top:0;animation:drive 8s linear infinite;white-space:nowrap;filter:drop-shadow(0 2px 2px #0008)}
-.car.two{top:35px;animation:driveBack 10s linear infinite}
-.car.three{top:0;animation:drive 12s linear infinite;animation-delay:-5s}
+.car{position:absolute;font-size:27px;top:0;animation:drive 8s linear infinite;white-space:nowrap}.car.two{top:35px;animation:driveBack 10s linear infinite}.car.three{top:0;animation:drive 12s linear infinite;animation-delay:-5s}
 .person{position:absolute;top:20px;font-size:18px;z-index:2;animation:personwalk 13s linear infinite}
-@keyframes personwalk{from{right:-30px}to{right:110%}}
-@keyframes drive{from{right:-60px}to{right:110%}}
-@keyframes driveBack{from{left:-60px}to{left:110%}}
+@keyframes personwalk{from{right:-30px}to{right:110%}}@keyframes drive{from{right:-60px}to{right:110%}}@keyframes driveBack{from{left:-60px}to{left:110%}}
 .traffic.paused .car,.city.paused .vcar,.city.paused .hcar,.traffic.paused .person,.city.paused .vwalker,.city.paused .hwalker{animation-play-state:paused}
-/* وضع الليل والنهار */
-body.night{background:linear-gradient(#101a35,#18283a 42%,#263b35);color:#edf4e8}
-body.night header{background:linear-gradient(135deg,#101b35,#263d61)}
-body.night .stats,body.night .info{background:#202d3b;color:#f1f5f9;border-color:#405064}
-body.night .stats b{color:#8be0ae}
-body.night .cell.empty{background:linear-gradient(145deg,#52634e,#354b3c);border-color:#71866b}
-body.night .cell.empty small{color:#f2f7e9}
-body.night .building-house,body.night .building-shop,body.night .building-restaurant,
-body.night .building-school,body.night .building-hospital,body.night .building-park,
-body.night .building-mosque,body.night .building-market,body.night .building-tower{filter:brightness(.78)}
-body.night .city{background:linear-gradient(135deg,#455a43,#344b3b);border-color:#3b5940}
-body.night button:not(.green){background:#29394a;color:#f4f7fb}
-body.night footer{color:#c1d0c7}
-body.night .park-name{color:#fff}
-#dayNight{margin-top:8px}
-footer{text-align:center;padding:20px;color:#63736a}
+body.night{background:linear-gradient(#101a35,#18283a 42%,#263b35);color:#edf4e8}body.night header{background:linear-gradient(135deg,#101b35,#263d61)}
+body.night .stats,body.night .info{background:#202d3b;color:#f1f5f9;border-color:#405064}body.night .stats b{color:#8be0ae}
+body.night .cell.empty{background:linear-gradient(145deg,#52634e,#354b3c);border-color:#71866b}body.night .cell.empty small{color:#f2f7e9}
+body.night .building-house,body.night .building-shop,body.night .building-restaurant,body.night .building-school,body.night .building-hospital,body.night .building-park,body.night .building-mosque,body.night .building-market,body.night .building-tower,body.night .building-tower2,body.night .building-tower3{filter:brightness(.78)}
+body.night .city{background:linear-gradient(135deg,#455a43,#344b3b);border-color:#3b5940}body.night button:not(.green){background:#29394a;color:#f4f7fb}
+body.night footer{color:#c1d0c7}body.night .park-name{color:#fff}footer{text-align:center;padding:20px;color:#63736a}
 @media(max-width:380px){.cell small{font-size:8px}.city{padding:8px;gap:3px}}
-</style>
-</head>
+</style></head>
 <body>
 <header><h2>🇮🇶 مدينتي العراقية</h2><p>كن عمدة مدينتك وابنِ مستقبلك!</p></header>
 <div class="stats"><div>💰 الرصيد<b id="money">10000</b></div><div>🏠 المباني<b id="count">0</b></div><div>⭐ المستوى<b id="level">1</b></div></div>
 <main>
 <h3>🏙️ خريطة مدينتك</h3><div class="city" id="city"></div>
-<h3>🚦 حركة المرور والسكان</h3>
-<div class="traffic" id="traffic"><div class="car">🚕</div><div class="car two">🚗</div><div class="car three">🚌</div><div class="person">🚶</div></div>
+<h3>🚦 حركة المرور والسكان</h3><div class="traffic" id="traffic"><div class="car">🚕</div><div class="car two">🚗</div><div class="car three">🚌</div><div class="person">🚶</div></div>
 <button class="green" onclick="toggleTraffic()">⏸️ إيقاف / تشغيل الحركة</button>
 <button class="green" id="dayNight" onclick="toggleDayNight()">🌙 تشغيل وضع الليل</button>
 <h3>🏗️ اختار المبنى</h3><div class="buttons" id="buttons"></div>
 <div class="info"><b>📋 معلومات البناء</b><div id="description">اختار مبنى حتى تعرف سعره وأرباحه.</div><div id="message"></div></div>
-<button class="green" onclick="collect()">💰 اجمع أرباح المدينة</button>
-<button class="green" onclick="expand()">➕ وسّع المدينة - 5000</button>
+<button class="green" onclick="collect()">💰 اجمع أرباح المدينة</button><button class="green" onclick="expand()">➕ وسّع المدينة - 5000</button>
 <button class="green" onclick="save()">💾 احفظ مدينتك</button>
 <div class="info"><b>📜 أخبار المدينة</b><div id="news">أهلاً بك يا عمدة! ابدأ ببناء مدينتك.</div></div>
 </main><footer>❤️ صنع بحب | مدينتي العراقية</footer>
@@ -122,78 +80,47 @@ const types=[
 {id:"park",name:"حديقة",icon:"🌳",cost:1500,income:50},
 {id:"mosque",name:"جامع",icon:"🕌",cost:2500,income:100},
 {id:"market",name:"سوق",icon:"🛒",cost:3500,income:500},
-{id:"tower",name:"عمارة عالية",icon:"🏢",cost:6000,income:800}
+{id:"tower",name:"عمارة عالية",icon:"🏢",cost:6000,income:800},
+{id:"tower2",name:"برج عالي",icon:"🌆",cost:9000,income:1300},
+{id:"tower3",name:"ناطحة سحاب ضخمة",icon:"🏙️",cost:15000,income:2200}
 ];
-let money=10000,size=25,buildings=[],selected=null,logs=[];
+let money=10000,size=25,buildings=[],selected=null,logs=[],isNight=false;
 function draw(){
  document.getElementById("money").innerText=money.toLocaleString("en-US");
- let count=buildings.filter(Boolean).length;
- document.getElementById("count").innerText=count;
- document.getElementById("level").innerText=1+Math.floor(count/5);
+ let count=buildings.filter(Boolean).length;document.getElementById("count").innerText=count;document.getElementById("level").innerText=1+Math.floor(count/5);
  let city=document.getElementById("city");city.innerHTML="";
  for(let i=0;i<size;i++){
   let cell=document.createElement("div"),b=buildings[i];
   if(b){
    let t=types.find(x=>x.id===b.id);cell.className="cell building-"+b.id;
-   if(b.id==="park"){
-    cell.innerHTML='<div class="park-scene"><div class="park-top">🌳 🌲</div><div class="park-kids">🧒🏻 🎠 👧🏻</div><div class="park-bottom">🪑 🌷 🪑</div><div class="park-name">حديقة</div></div>';
-   }else if(b.id==="tower"){
-    cell.innerHTML='<div class="tower-scene"><div class="tower-roof">🚩</div><div class="tower-body">🏙️<br>▥ ▥<br>▥ ▥<br>▥ ▥</div><div class="tower-base">🏢 عمارة</div></div>';
-   }else{
-    cell.innerHTML=t?'<span class="building-icon">'+t.icon+'</span><small>'+t.name+'</small>':'＋<small>أرض فارغة</small>';
-   }
+   if(b.id==="park")cell.innerHTML='<div class="park-scene"><div class="park-top">🌳 🌲</div><div class="park-kids">🧒🏻 🎠 👧🏻</div><div class="park-bottom">🪑 🌷 🪑</div><div class="park-name">حديقة</div></div>';
+   else if(b.id==="tower"||b.id==="tower2"||b.id==="tower3"){
+    let art=b.id==="tower"?'🚩<br>🏢<br>▥ ▥<br>▥ ▥':b.id==="tower2"?'✨<br>🏙️<br>▥ ▥<br>▥ ▥<br>▥ ▥':'⭐<br>🌆<br>▥ ▥<br>▥ ▥<br>▥ ▥<br>▥ ▥';
+    let label=b.id==="tower"?"عمارة عالية":b.id==="tower2"?"برج عالي":"ناطحة سحاب";
+    cell.innerHTML='<div class="tower-scene"><div class="tower-body">'+art+'</div><div class="tower-base">'+label+'</div></div>';
+   }else cell.innerHTML=t?'<span class="building-icon">'+t.icon+'</span><small>'+t.name+'</small>':'＋<small>أرض فارغة</small>';
   }else{cell.className="cell empty";cell.innerHTML='＋<small>أرض فارغة</small>';}
   cell.onclick=()=>build(i);city.appendChild(cell);
   let column=i%5;
-  if(column!==4 && i<size-1){
-   let road=document.createElement("div");road.className="road-v";
-   road.innerHTML='<span class="vcar">🚗</span><span class="vcar second">🚕</span><span class="vwalker">🚶</span><span class="vwalker second">🚶🏻‍♀️</span>';city.appendChild(road);
-  }
-  if(column===4 && i<size-1){
-   let road=document.createElement("div");road.className="road-h";
-   road.innerHTML='<span class="traffic-light"><i></i><i style="background:#f2cf45;box-shadow:0 0 4px #f2cf45"></i><i style="background:#ef5350;box-shadow:0 0 4px #ef5350"></i></span><span class="hcar">🚙</span><span class="hcar second">🚕</span><span class="hwalker">🚶🏻</span><span class="hwalker second">🚶🏻‍♀️</span>';city.appendChild(road);
-  }
+  if(column!==4&&i<size-1){let road=document.createElement("div");road.className="road-v";road.innerHTML='<span class="vcar">🚗</span><span class="vcar second">🚕</span><span class="vwalker">🚶</span><span class="vwalker second">🚶🏻‍♀️</span>';city.appendChild(road);}
+  if(column===4&&i<size-1){let road=document.createElement("div");road.className="road-h";road.innerHTML='<span class="traffic-light"><i></i><i style="background:#f2cf45"></i><i style="background:#ef5350"></i></span><span class="hcar">🚙</span><span class="hcar second">🚕</span><span class="hwalker">🚶🏻</span><span class="hwalker second">🚶🏻‍♀️</span>';city.appendChild(road);}
  }
  let buttons=document.getElementById("buttons");buttons.innerHTML="";
- types.forEach(t=>{
-  let b=document.createElement("button");b.className=selected===t.id?"selected":"";
-  b.innerHTML=t.icon+" "+t.name+"<br>💰 "+t.cost.toLocaleString("en-US")+" دينار";
-  b.onclick=()=>{selected=t.id;document.getElementById("description").innerText=t.name+" | السعر: "+t.cost+" | الربح: "+t.income+" دينار";draw();};
-  buttons.appendChild(b);
- });
+ types.forEach(t=>{let b=document.createElement("button");b.className=selected===t.id?"selected":"";b.innerHTML=t.icon+" "+t.name+"<br>💰 "+t.cost.toLocaleString("en-US")+" دينار";b.onclick=()=>{selected=t.id;document.getElementById("description").innerText=t.name+" | السعر: "+t.cost.toLocaleString("en-US")+" | الربح: "+t.income+" دينار";draw();};buttons.appendChild(b);});
 }
 function build(i){
- if(buildings[i]){alert("هذه الأرض مبنية بالفعل!");return;}
- if(!selected){alert("اختار مبنى أولاً!");return;}
+ if(buildings[i]){alert("هذه الأرض مبنية بالفعل!");return;}if(!selected){alert("اختار مبنى أولاً!");return;}
  let t=types.find(x=>x.id===selected);if(money<t.cost){alert("رصيدك لا يكفي!");return;}
- money-=t.cost;buildings[i]={id:t.id};logs.unshift("🏗️ تم بناء "+t.name);selected=null;
- updateNews();draw();autoSave();
+ money-=t.cost;buildings[i]={id:t.id};logs.unshift("🏗️ تم بناء "+t.name);selected=null;updateNews();draw();autoSave();
 }
-function collect(){
- let total=0;buildings.forEach(b=>{if(b){let t=types.find(x=>x.id===b.id);if(t)total+=t.income;}});
- if(!total){alert("ابنِ بعض المباني أولاً!");return;}
- money+=total;logs.unshift("💰 حصلت على "+total+" دينار أرباحاً");updateNews();draw();autoSave();
-}
-function expand(){
- if(money<5000){alert("تحتاج 5000 دينار!");return;}
- if(size>=100){alert("وصلت إلى أكبر مساحة!");return;}
- money-=5000;size+=5;logs.unshift("🌆 تم توسيع المدينة");updateNews();draw();autoSave();
-}
-let isNight=false;
-function applyDayNight(){
- document.body.classList.toggle("night",isNight);
- document.getElementById("dayNight").innerText=isNight?"☀️ تشغيل وضع النهار":"🌙 تشغيل وضع الليل";
-}
+function collect(){let total=0;buildings.forEach(b=>{if(b){let t=types.find(x=>x.id===b.id);if(t)total+=t.income;}});if(!total){alert("ابنِ بعض المباني أولاً!");return;}money+=total;logs.unshift("💰 حصلت على "+total+" دينار أرباحاً");updateNews();draw();autoSave();}
+function expand(){if(money<5000){alert("تحتاج 5000 دينار!");return;}if(size>=100){alert("وصلت إلى أكبر مساحة!");return;}money-=5000;size+=5;logs.unshift("🌆 تم توسيع المدينة");updateNews();draw();autoSave();}
+function applyDayNight(){document.body.classList.toggle("night",isNight);document.getElementById("dayNight").innerText=isNight?"☀️ تشغيل وضع النهار":"🌙 تشغيل وضع الليل";}
 function toggleDayNight(){isNight=!isNight;applyDayNight();autoSave();}
 function toggleTraffic(){document.getElementById("traffic").classList.toggle("paused");document.getElementById("city").classList.toggle("paused");}
 function updateNews(){document.getElementById("news").innerHTML=logs.slice(0,7).join("<br>");}
 function save(){autoSave();alert("تم حفظ مدينتك بنجاح 💚");}
 function autoSave(){localStorage.setItem("iraqiCity",JSON.stringify({money,size,buildings,logs,isNight}));}
-function load(){
- try{let d=JSON.parse(localStorage.getItem("iraqiCity"));if(d){money=d.money??10000;size=d.size??25;buildings=d.buildings??[];logs=d.logs??[];isNight=d.isNight??false;}}catch(e){}
- applyDayNight();updateNews();
-}
+function load(){try{let d=JSON.parse(localStorage.getItem("iraqiCity"));if(d){money=d.money??10000;size=d.size??25;buildings=d.buildings??[];logs=d.logs??[];isNight=d.isNight??false;}}catch(e){}applyDayNight();updateNews();}
 load();draw();setInterval(autoSave,5000);
-</script>
-</body>
-</html>
+</script></body></html>
