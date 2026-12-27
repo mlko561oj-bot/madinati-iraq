@@ -21,6 +21,11 @@ main{max-width:650px;margin:auto;padding:12px}h3{margin:15px 0 10px}
 .building-tower{background:linear-gradient(145deg,#d9f4ff,#6095b8);border:3px solid #386b91}
 .building-tower2{background:linear-gradient(145deg,#e6dcff,#8874b9);border:3px solid #55427e}
 .building-tower3{background:linear-gradient(145deg,#ffe8c7,#d58b4c);border:3px solid #965b2c}
+.building-airport{background:linear-gradient(145deg,#e2f4ff,#79a9c7);border:3px solid #477b9b}
+.airport-scene{z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1}
+.airport-plane{font-size:clamp(20px,6vw,31px);animation:planeFloat 1.8s ease-in-out infinite alternate;filter:drop-shadow(0 2px 2px #0004)}
+.airport-runway{font-size:clamp(10px,3vw,15px);white-space:nowrap}
+@keyframes planeFloat{from{transform:translateY(2px) rotate(-3deg)}to{transform:translateY(-3px) rotate(3deg)}}
 .tower-scene{z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1}
 .tower-roof{font-size:14px}.tower-body{font-size:clamp(13px,4vw,20px);letter-spacing:1px;line-height:1.05;text-shadow:0 1px 2px #fff8}.tower-base{font-size:11px}
 .park-scene{z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1}
@@ -51,7 +56,7 @@ button:active{transform:scale(.96)}button.selected{background:#087b4b;color:whit
 body.night{background:linear-gradient(#101a35,#18283a 42%,#263b35);color:#edf4e8}body.night header{background:linear-gradient(135deg,#101b35,#263d61)}
 body.night .stats,body.night .info{background:#202d3b;color:#f1f5f9;border-color:#405064}body.night .stats b{color:#8be0ae}
 body.night .cell.empty{background:linear-gradient(145deg,#52634e,#354b3c);border-color:#71866b}body.night .cell.empty small{color:#f2f7e9}
-body.night .building-house,body.night .building-shop,body.night .building-restaurant,body.night .building-school,body.night .building-hospital,body.night .building-park,body.night .building-mosque,body.night .building-market,body.night .building-tower,body.night .building-tower2,body.night .building-tower3{filter:brightness(.78)}
+body.night .building-house,body.night .building-shop,body.night .building-restaurant,body.night .building-school,body.night .building-hospital,body.night .building-park,body.night .building-mosque,body.night .building-market,body.night .building-tower,body.night .building-tower2,body.night .building-tower3,body.night .building-airport{filter:brightness(.78)}
 body.night .city{background:linear-gradient(135deg,#455a43,#344b3b);border-color:#3b5940}body.night button:not(.green){background:#29394a;color:#f4f7fb}
 body.night footer{color:#c1d0c7}body.night .park-name{color:#fff}footer{text-align:center;padding:20px;color:#63736a}
 @media(max-width:380px){.cell small{font-size:8px}.city{padding:8px;gap:3px}}
@@ -82,7 +87,8 @@ const types=[
 {id:"market",name:"سوق",icon:"🛒",cost:3500,income:500},
 {id:"tower",name:"عمارة عالية",icon:"🏢",cost:6000,income:800},
 {id:"tower2",name:"برج عالي",icon:"🌆",cost:9000,income:1300},
-{id:"tower3",name:"ناطحة سحاب ضخمة",icon:"🏙️",cost:15000,income:2200}
+{id:"tower3",name:"ناطحة سحاب ضخمة",icon:"🏙️",cost:15000,income:2200},
+{id:"airport",name:"مطار",icon:"✈️",cost:20000,income:3000}
 ];
 let money=10000,size=25,buildings=[],selected=null,logs=[],isNight=false;
 function draw(){
@@ -93,7 +99,8 @@ function draw(){
   let cell=document.createElement("div"),b=buildings[i];
   if(b){
    let t=types.find(x=>x.id===b.id);cell.className="cell building-"+b.id;
-   if(b.id==="park")cell.innerHTML='<div class="park-scene"><div class="park-top">🌳 🌲</div><div class="park-kids">🧒🏻 🎠 👧🏻</div><div class="park-bottom">🪑 🌷 🪑</div><div class="park-name">حديقة</div></div>';
+   if(b.id==="airport")cell.innerHTML='<div class="airport-scene"><div class="airport-plane">✈️</div><div class="airport-runway">🛬 ━━━━━ 🛫</div><small>مطار</small></div>';
+   else if(b.id==="park")cell.innerHTML='<div class="park-scene"><div class="park-top">🌳 🌲</div><div class="park-kids">🧒🏻 🎠 👧🏻</div><div class="park-bottom">🪑 🌷 🪑</div><div class="park-name">حديقة</div></div>';
    else if(b.id==="tower"||b.id==="tower2"||b.id==="tower3"){
     let art=b.id==="tower"?'🚩<br>🏢<br>▥ ▥<br>▥ ▥':b.id==="tower2"?'✨<br>🏙️<br>▥ ▥<br>▥ ▥<br>▥ ▥':'⭐<br>🌆<br>▥ ▥<br>▥ ▥<br>▥ ▥<br>▥ ▥';
     let label=b.id==="tower"?"عمارة عالية":b.id==="tower2"?"برج عالي":"ناطحة سحاب";
