@@ -44,8 +44,15 @@ main{max-width:650px;margin:auto;padding:12px}h3{margin:15px 0 10px}
 .traffic-light{position:absolute;right:5px;top:2px;z-index:4;width:10px;height:26px;border-radius:5px;background:#202326;border:1px solid #aaa;display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:2px}
 .traffic-light i{width:5px;height:5px;border-radius:50%;background:#4bd36b}
 @keyframes across{from{right:-45px}to{right:110%}}@keyframes back{from{left:-45px}to{left:110%}}@keyframes walkacross{from{right:-20px}to{right:110%}}@keyframes walkback{from{left:-20px}to{left:110%}}
-.buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}button{border:0;padding:13px 5px;border-radius:10px;background:white;color:#263b30;font-size:14px;font-weight:bold;box-shadow:0 3px 7px #0002;cursor:pointer}
-button:active{transform:scale(.96)}button.selected{background:#087b4b;color:white}.green{background:linear-gradient(135deg,#087b4b,#0a9a5d);color:white;width:100%;margin-top:10px}
+.buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:3px 1px 8px}
+button{position:relative;isolation:isolate;overflow:hidden;border:1px solid #dce9df;padding:14px 8px;border-radius:15px;background:linear-gradient(145deg,#ffffff,#eaf4ed);color:#214333;font-size:14px;font-weight:800;line-height:1.55;box-shadow:0 4px 0 #c8d9cd,0 7px 13px #173d2920;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+button:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#ffffff70,transparent 55%);z-index:-1;pointer-events:none}
+button:hover{transform:translateY(-2px);box-shadow:0 6px 0 #c8d9cd,0 10px 17px #173d2928;filter:saturate(1.08)}
+button:active{transform:translateY(3px) scale(.985);box-shadow:0 1px 0 #c8d9cd,0 3px 6px #173d2920}
+button:focus-visible{outline:3px solid #f4bd4f;outline-offset:3px}
+button.selected{background:linear-gradient(135deg,#087b4b,#12a66a);border-color:#087b4b;color:white;box-shadow:0 4px 0 #075b39,0 8px 15px #087b4b40}
+.green{background:linear-gradient(135deg,#075d3b,#0b9b5d 58%,#19ad70);border:1px solid #087448;color:white;width:100%;margin-top:11px;border-radius:14px;padding:15px 12px;box-shadow:0 4px 0 #064b31,0 8px 15px #064b3130;text-shadow:0 1px 1px #003b25a0}
+.green:hover{box-shadow:0 6px 0 #064b31,0 11px 18px #064b3140}
 .info{background:white;padding:13px;border-radius:12px;margin-top:12px;line-height:1.8;box-shadow:0 4px 12px #0002;border:1px solid #e1e8df}#message{color:#087b4b;font-weight:bold}
 .traffic{height:75px;background:linear-gradient(#343a40,#555b60,#343a40);border-radius:12px;margin:12px 0;position:relative;overflow:hidden;border-top:5px solid #777;border-bottom:5px solid #777}
 .traffic:before{content:"";position:absolute;top:33px;left:0;right:0;border-top:3px dashed #f5df83}
@@ -57,7 +64,7 @@ body.night{background:linear-gradient(#101a35,#18283a 42%,#263b35);color:#edf4e8
 body.night .stats,body.night .info{background:#202d3b;color:#f1f5f9;border-color:#405064}body.night .stats b{color:#8be0ae}
 body.night .cell.empty{background:linear-gradient(145deg,#52634e,#354b3c);border-color:#71866b}body.night .cell.empty small{color:#f2f7e9}
 body.night .building-house,body.night .building-shop,body.night .building-restaurant,body.night .building-school,body.night .building-hospital,body.night .building-park,body.night .building-mosque,body.night .building-market,body.night .building-tower,body.night .building-tower2,body.night .building-tower3,body.night .building-airport{filter:brightness(.78)}
-body.night .city{background:linear-gradient(135deg,#455a43,#344b3b);border-color:#3b5940}body.night button:not(.green){background:#29394a;color:#f4f7fb}
+body.night .city{background:linear-gradient(135deg,#455a43,#344b3b);border-color:#3b5940}body.night button:not(.green){background:linear-gradient(145deg,#34495c,#253647);border-color:#506579;color:#f4f7fb;box-shadow:0 4px 0 #1a2937,0 8px 14px #0005}body.night button.selected{background:linear-gradient(135deg,#087b4b,#12a66a);border-color:#0b9b5d;color:white}body.night .green{background:linear-gradient(135deg,#075d3b,#087b4b,#119b62);border-color:#159967}
 body.night footer{color:#c1d0c7}body.night .park-name{color:#fff}footer{text-align:center;padding:20px;color:#63736a}
 @media(max-width:380px){.cell small{font-size:8px}.city{padding:8px;gap:3px}}
 </style></head>
