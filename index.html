@@ -74,6 +74,21 @@ button.selected{background:#087b4b;color:white}
 @keyframes drive{from{right:-60px}to{right:110%}}
 @keyframes driveBack{from{left:-60px}to{left:110%}}
 .traffic.paused .car,.city.paused .vcar,.city.paused .hcar,.traffic.paused .person,.city.paused .vwalker,.city.paused .hwalker{animation-play-state:paused}
+/* وضع الليل والنهار */
+body.night{background:linear-gradient(#101a35,#18283a 42%,#263b35);color:#edf4e8}
+body.night header{background:linear-gradient(135deg,#101b35,#263d61)}
+body.night .stats,body.night .info{background:#202d3b;color:#f1f5f9;border-color:#405064}
+body.night .stats b{color:#8be0ae}
+body.night .cell.empty{background:linear-gradient(145deg,#52634e,#354b3c);border-color:#71866b}
+body.night .cell.empty small{color:#f2f7e9}
+body.night .building-house,body.night .building-shop,body.night .building-restaurant,
+body.night .building-school,body.night .building-hospital,body.night .building-park,
+body.night .building-mosque,body.night .building-market{filter:brightness(.78)}
+body.night .city{background:linear-gradient(135deg,#455a43,#344b3b);border-color:#3b5940}
+body.night button:not(.green){background:#29394a;color:#f4f7fb}
+body.night footer{color:#c1d0c7}
+body.night .park-name{color:#fff}
+#dayNight{margin-top:8px}
 footer{text-align:center;padding:20px;color:#63736a}
 @media(max-width:380px){.cell small{font-size:8px}.city{padding:8px;gap:3px}}
 </style>
@@ -86,6 +101,7 @@ footer{text-align:center;padding:20px;color:#63736a}
 <h3>🚦 حركة المرور والسكان</h3>
 <div class="traffic" id="traffic"><div class="car">🚕</div><div class="car two">🚗</div><div class="car three">🚌</div><div class="person">🚶</div></div>
 <button class="green" onclick="toggleTraffic()">⏸️ إيقاف / تشغيل الحركة</button>
+<button class="green" id="dayNight" onclick="toggleDayNight()">🌙 تشغيل وضع الليل</button>
 <h3>🏗️ اختار المبنى</h3><div class="buttons" id="buttons"></div>
 <div class="info"><b>📋 معلومات البناء</b><div id="description">اختار مبنى حتى تعرف سعره وأرباحه.</div><div id="message"></div></div>
 <button class="green" onclick="collect()">💰 اجمع أرباح المدينة</button>
@@ -157,13 +173,19 @@ function expand(){
  if(size>=100){alert("وصلت إلى أكبر مساحة!");return;}
  money-=5000;size+=5;logs.unshift("🌆 تم توسيع المدينة");updateNews();draw();autoSave();
 }
+let isNight=false;
+function applyDayNight(){
+ document.body.classList.toggle("night",isNight);
+ document.getElementById("dayNight").innerText=isNight?"☀️ تشغيل وضع النهار":"🌙 تشغيل وضع الليل";
+}
+function toggleDayNight(){isNight=!isNight;applyDayNight();autoSave();}
 function toggleTraffic(){document.getElementById("traffic").classList.toggle("paused");document.getElementById("city").classList.toggle("paused");}
 function updateNews(){document.getElementById("news").innerHTML=logs.slice(0,7).join("<br>");}
 function save(){autoSave();alert("تم حفظ مدينتك بنجاح 💚");}
-function autoSave(){localStorage.setItem("iraqiCity",JSON.stringify({money,size,buildings,logs}));}
+function autoSave(){localStorage.setItem("iraqiCity",JSON.stringify({money,size,buildings,logs,isNight}));}
 function load(){
- try{let d=JSON.parse(localStorage.getItem("iraqiCity"));if(d){money=d.money??10000;size=d.size??25;buildings=d.buildings??[];logs=d.logs??[];}}catch(e){}
- updateNews();
+ try{let d=JSON.parse(localStorage.getItem("iraqiCity"));if(d){money=d.money??10000;size=d.size??25;buildings=d.buildings??[];logs=d.logs??[];isNight=d.isNight??false;}}catch(e){}
+ applyDayNight();updateNews();
 }
 load();draw();setInterval(autoSave,5000);
 </script>
