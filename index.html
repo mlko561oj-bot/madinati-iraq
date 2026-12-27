@@ -29,6 +29,9 @@ h3{margin:15px 0 10px}
 .building-park{background:linear-gradient(145deg,#c9f5ad,#55ad55);border:3px solid #398b43;box-shadow:0 5px 0 #347d3d,0 8px 8px #0003}
 .building-mosque{background:linear-gradient(145deg,#e5e3ff,#a6a2dc);border-color:#7772b8}
 .building-market{background:linear-gradient(145deg,#ffedce,#e8b96f);border-color:#c89445}
+.building-tower{background:linear-gradient(145deg,#d9f4ff,#6095b8);border:3px solid #386b91;box-shadow:0 5px 0 #315c7b,0 8px 8px #0003}
+.tower-scene{z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1}
+.tower-roof{font-size:14px}.tower-body{font-size:clamp(13px,4vw,20px);letter-spacing:1px;line-height:1.05;text-shadow:0 1px 2px #fff8}.tower-base{font-size:12px}
 .park-scene{z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1}
 .park-top{font-size:clamp(16px,5vw,25px);white-space:nowrap}
 .park-bottom{font-size:clamp(13px,4vw,20px);white-space:nowrap}
@@ -83,7 +86,7 @@ body.night .cell.empty{background:linear-gradient(145deg,#52634e,#354b3c);border
 body.night .cell.empty small{color:#f2f7e9}
 body.night .building-house,body.night .building-shop,body.night .building-restaurant,
 body.night .building-school,body.night .building-hospital,body.night .building-park,
-body.night .building-mosque,body.night .building-market{filter:brightness(.78)}
+body.night .building-mosque,body.night .building-market,body.night .building-tower{filter:brightness(.78)}
 body.night .city{background:linear-gradient(135deg,#455a43,#344b3b);border-color:#3b5940}
 body.night button:not(.green){background:#29394a;color:#f4f7fb}
 body.night footer{color:#c1d0c7}
@@ -118,7 +121,8 @@ const types=[
 {id:"hospital",name:"مستشفى",icon:"🏥",cost:5000,income:200},
 {id:"park",name:"حديقة",icon:"🌳",cost:1500,income:50},
 {id:"mosque",name:"جامع",icon:"🕌",cost:2500,income:100},
-{id:"market",name:"سوق",icon:"🛒",cost:3500,income:500}
+{id:"market",name:"سوق",icon:"🛒",cost:3500,income:500},
+{id:"tower",name:"عمارة عالية",icon:"🏢",cost:6000,income:800}
 ];
 let money=10000,size=25,buildings=[],selected=null,logs=[];
 function draw(){
@@ -133,6 +137,8 @@ function draw(){
    let t=types.find(x=>x.id===b.id);cell.className="cell building-"+b.id;
    if(b.id==="park"){
     cell.innerHTML='<div class="park-scene"><div class="park-top">🌳 🌲</div><div class="park-kids">🧒🏻 🎠 👧🏻</div><div class="park-bottom">🪑 🌷 🪑</div><div class="park-name">حديقة</div></div>';
+   }else if(b.id==="tower"){
+    cell.innerHTML='<div class="tower-scene"><div class="tower-roof">🚩</div><div class="tower-body">🏙️<br>▥ ▥<br>▥ ▥<br>▥ ▥</div><div class="tower-base">🏢 عمارة</div></div>';
    }else{
     cell.innerHTML=t?'<span class="building-icon">'+t.icon+'</span><small>'+t.name+'</small>':'＋<small>أرض فارغة</small>';
    }
